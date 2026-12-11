@@ -5,16 +5,22 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A terminal-like experience in the browser. Hack around the terminal to know more about Saharsh Anand.">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#1e1e1e">
     <title>Saharsh Anand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;600&display=swap" />
     <link rel="stylesheet" href="css/terminal.css" />
-    <script src="js/terminal.js"></script>
+    <script src="js/terminal.js" defer></script>
+    <script src="js/portfolio.js" defer></script>
 </head>
 
 <body>
     <div id="loading-bar-container">
-        <div class="os-logo">🥝</div>
-        <div class="loading-bar">
-        </div>
+        <div class="os-logo" aria-hidden="true">🥝</div>
+        <div class="loading-bar"></div>
     </div>
     <div id="header">
         <span class="header-icon">
@@ -32,18 +38,19 @@
                 <span class="terminal-line">&nbsp;</span>
                 <span class="terminal-line">&nbsp;&#x2022; UI to simulate the terminal experience in browser</span>
                 <span class="terminal-line">&nbsp;&#x2022; Hack away the terminal to know more about me.</span>
-                <span class="terminal-line">&nbsp;&#x2022; Try <a id="terminal-helper" href="javascript:void(0)">help</a> command.</span>
+                <span class="terminal-line">&nbsp;&#x2022; Try <button type="button" id="terminal-helper" class="terminal-helper">help</button> command.</span>
                 <span class="terminal-line">+---------------------------------------------------+</span>
             </div>
         </div>
-        <div id="terminal-input" class="terminal-line">
-            <div id="terminal-pointer">[ <span>Saharsh@Desktop (@5aharsh) ~</span> ]</div>
-            <div id="terminal-input">
-                <textarea id="terminal-text" class="input" rows="1" spellcheck="false"></textarea>
+        <div class="terminal-line terminal-input">
+            <div class="terminal-pointer">[ <span>Saharsh@Desktop (@5aharsh) ~</span> ]</div>
+            <div class="terminal-input-field">
+                <textarea id="terminal-text" class="input" rows="1" spellcheck="false" autocomplete="off"
+                    autocapitalize="off" autocorrect="off" aria-label="Terminal input"
+                    enterkeyhint="send"></textarea>
             </div>
         </div>
     </div>
-    <script src="js/portfolio.js"></script>
 </body>
 
 </html>

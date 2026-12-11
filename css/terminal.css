@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;600&display=swap');
+/* The font stylesheet is loaded from index.html so it does not block this file. */
 
 body {
     margin: 0;
@@ -7,15 +7,12 @@ body {
     color: #cac7c4;
     font-size: 17px;
     font-family: 'Roboto Mono', monospace;
+    -webkit-text-size-adjust: 100%;
 }
 
 ::selection {
     background: #e7e7e7;
     color: #0f0f0f
-}
-
-body > * {
-    transition: all 0.3s ease ;
 }
 
 a {
@@ -74,7 +71,6 @@ a:hover {
 #terminal {
     background: none;
     overflow-wrap: break-word;
-    height: 100%;
     width: 100%;
 }
 
@@ -82,8 +78,25 @@ a:hover {
     padding: 0 !important;
 }
 
-.terminal-info #terminal-helper {
-    background: #3a3a3a
+.terminal-helper {
+    background: #3a3a3a;
+    border: 0;
+    border-radius: 2px;
+    color: inherit;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    padding: 0 4px;
+}
+
+.terminal-helper:hover {
+    background: #4a4a4a;
+}
+
+.terminal-helper:focus-visible {
+    outline: 2px solid #f0e9e9;
+    outline-offset: 1px;
 }
 
 #terminal .terminal-line {
@@ -91,17 +104,19 @@ a:hover {
     padding: 3px;
 }
 
-#terminal .terminal-line > h1, h2, h3 {
+#terminal .terminal-line > h1,
+#terminal .terminal-line > h2,
+#terminal .terminal-line > h3 {
     margin-top: 0px;
     margin-bottom: 0px;
 }
 
-#terminal #terminal-pointer {
+#terminal .terminal-pointer {
     margin-top: 20px;
     font-weight: 600;
 }
 
-#terminal #terminal-pointer span {
+#terminal .terminal-pointer span {
     font-weight: 300;
 }
 
@@ -118,6 +133,8 @@ a:hover {
     resize: none;
     width: 100%;
     font-weight: 300;
+    min-height: 1.5em;
+    caret-color: #cac7c4;
 }
 
 #terminal .input:focus {
@@ -131,9 +148,16 @@ a:hover {
     flex-direction: column;
     justify-content: center;
     position: fixed;
+    inset: 0;
     height: 100%;
     width: 100%;
     z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+#loading-bar-container.is-hidden {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .os-logo {
@@ -147,6 +171,7 @@ a:hover {
     border-radius: 2px;
     display: block;
     width: 0;
+    max-width: 80vw;
     height: 5px;
     background-color: #f0f0f0;
     animation: load 2s ease-in forwards;
@@ -155,4 +180,14 @@ a:hover {
 @keyframes load {
     0% { width: 0; }
     100% { width: 400px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #loading-bar-container {
+        transition: none;
+    }
+
+    .loading-bar {
+        animation-duration: 0.01s;
+    }
 }
